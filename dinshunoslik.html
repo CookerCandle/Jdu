@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>Экзамен по религиоведению — вопросы и ответы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Haven: Page and surfaces */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      /* Haven: Ink */
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      /* Haven: Rules */
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      /* Haven: Accents */
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      /* Fonts (Onest + Inter for clean Cyrillic & Uzbek Latin support) */
+      --font-headline: 'Onest', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Onest', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Semantic & Focus */
+      --positive: #4f6b53;
+      --warning: #a8694a;
+      --focus: #3c5a6e;
+      --focus-ring: 2px solid var(--focus);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .page-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+    }
+
+    .headline {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--on-surface);
+    }
+
+    .headline strong {
+      font-weight: 600;
+    }
+
+    .caption-sage {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 500;
+      color: var(--secondary);
+      max-width: 65ch;
+    }
+
+    /* Hairline Panel */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+
+    /* Summary & Progress Strip */
+    .status-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-md) var(--space-lg);
+      align-items: center;
+    }
+
+    .status-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-xl);
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .progress-percent {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Controls Bar */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.015em;
+    }
+
+    .input-control,
+    .select-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-control {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+
+    .input-control:hover,
+    .select-control:hover {
+      border-color: var(--on-surface-variant);
+    }
+
+    .input-control:focus-visible,
+    .select-control:focus-visible {
+      border-color: var(--primary);
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 500;
+      line-height: 1.2;
+      cursor: pointer;
+      border: var(--hairline-control);
+      background-color: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn:active:not(:disabled) {
+      background-color: var(--outline-variant);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      background-color: var(--primary);
+    }
+
+    .btn-subtle {
+      border-color: transparent;
+      color: var(--on-surface-variant);
+    }
+
+    .btn-subtle:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .btn-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .btn-active:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+
+    .btn-learned {
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-learned:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-danger-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .btn-danger-armed:hover:not(:disabled) {
+      background-color: var(--error);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Mode Navigation */
+    .mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+
+    .mode-tab {
+      position: relative;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xs);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mode-tab:hover {
+      color: var(--on-surface);
+    }
+
+    .mode-tab[aria-selected="true"] {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .toolbar-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .shuffle-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    .tag-sage {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .tag-neutral {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* List View Cards */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .qa-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .qa-card.is-learned {
+      border-color: var(--secondary);
+    }
+
+    .qa-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .qa-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .qa-question {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+
+    .qa-answer-box {
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      color: var(--on-surface);
+      line-height: 1.6;
+      max-width: 68ch;
+    }
+
+    .qa-answer-label {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    .qa-answer-text {
+      margin: 0;
+    }
+
+    .qa-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Flashcard Mode */
+    .flashcard-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .flashcard-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .flashcard-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .flashcard-question {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      color: var(--on-surface);
+      max-width: 60ch;
+    }
+
+    .flashcard-answer {
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      max-width: 65ch;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .keyboard-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: left;
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .empty-state h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 55ch;
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .sources-list {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .status-strip {
+        grid-template-columns: 1fr;
+      }
+      .controls-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .panel,
+      .qa-card,
+      .flashcard-card {
+        padding: var(--space-md);
+      }
+      .actions-row,
+      .flashcard-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-group {
+        width: 100%;
+      }
+      .btn-group .btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <header class="page-header">
+      <div class="header-top">
+        <h1 class="headline">Подготовка к экзамену по <strong>религиоведению</strong></h1>
+        <span class="tag-sage">Dinshunoslik · 7 тем</span>
+      </div>
+      <p class="caption-sage">
+        Все вопросы и ответы из семинарских материалов с точными формулировками для самопроверки, фильтрации по темам и перемешивания.
+      </p>
+    </header>
+
+    <section class="panel status-strip" aria-label="Прогресс подготовки">
+      <div class="status-metrics">
+        <div class="metric-item">
+          <span class="label">Всего вопросов</span>
+          <span class="metric-value" id="stat-total">194</span>
+        </div>
+        <div class="metric-item">
+          <span class="label">Показано сейчас</span>
+          <span class="metric-value" id="stat-visible">194</span>
+        </div>
+        <div class="metric-item">
+          <span class="label">Отмечено как изучено</span>
+          <span class="metric-value" id="stat-learned">0</span>
+        </div>
+      </div>
+
+      <div class="progress-block">
+        <div class="progress-header">
+          <span class="label">Общий прогресс изучения</span>
+          <span class="progress-percent" id="stat-percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel controls-panel" aria-label="Настройки списка и фильтры">
+      <div class="controls-grid">
+        <div class="field-group">
+          <label class="field-label" for="topic-select">Тема семинара</label>
+          <select class="select-control" id="topic-select" onchange="handleFilterChange()">
+            <option value="all">Все темы (194 вопроса)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="status-select">Статус изучения</label>
+          <select class="select-control" id="status-select" onchange="handleFilterChange()">
+            <option value="all">Все вопросы</option>
+            <option value="unlearned">Нужно повторить</option>
+            <option value="learned">Уже изучено</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="search-input">Поиск по ключевому слову</label>
+          <input class="input-control" type="search" id="search-input" placeholder="Например: Karma, Будда, Ханафи..." oninput="handleFilterChange()">
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btn-shuffle" onclick="shuffleQuestions()">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+            Перемешать вопросы
+          </button>
+          <button type="button" class="btn" id="btn-restore-order" onclick="restoreOrder()">
+            По порядку
+          </button>
+          <button type="button" class="btn" id="btn-toggle-all-answers" onclick="toggleGlobalHideAnswers()">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span id="toggle-all-label">Скрыть ответы</span>
+          </button>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-subtle" id="btn-reset-progress" onclick="resetProgress(this)">
+            Сбросить прогресс
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar-inline">
+      <nav class="mode-tabs" role="tablist" aria-label="Режим изучения">
+        <button type="button" class="mode-tab" id="tab-list" role="tab" aria-selected="true" onclick="setMode('list')">
+          Список вопросов
+        </button>
+        <button type="button" class="mode-tab" id="tab-flashcard" role="tab" aria-selected="false" onclick="setMode('flashcard')">
+          Карточки для самопроверки
+        </button>
+      </nav>
+
+      <div class="shuffle-banner" id="order-indicator">
+        Порядок: исходный (по темам)
+      </div>
+    </div>
+
+    <!-- List View -->
+    <section id="list-view" class="qa-list" aria-live="polite"></section>
+
+    <!-- Flashcard View -->
+    <section id="flashcard-view" class="flashcard-stage hidden" aria-live="polite">
+      <div class="flashcard-card" id="flashcard-container"></div>
+      <div class="keyboard-hint">
+        Клавиши: Пробел — показать или скрыть ответ · Стрелки влево и вправо — следующий и предыдущий вопрос
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <section id="empty-state" class="panel empty-state hidden">
+      <h2>Вопросы не найдены</h2>
+      <p>По выбранной теме, статусу или поисковому запросу нет совпадений. Попробуйте очистить поиск или выбрать все темы.</p>
+      <button type="button" class="btn btn-primary" onclick="clearAllFilters()">Показать все вопросы</button>
+    </section>
+
+    <footer class="page-footer">
+      <span class="label">Источники вопросов и ответов</span>
+      <p class="sources-list">
+        Материалы семинаров по курсу «Dinshunoslik»: 1-seminarga savol javob.docx (тема 1), 2- seminar.docx (тема 2), 3-seminar.docx (тема 3), 4-seminar.docx (тема 4), 6. mavzu.docx (тема 6), 7. mavzu Dinshunoslik tarqatma material.docx (тема 7), 8. mavzu Dinshunoslik tarqatma material.docx (тема 8).
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const TOPICS = [
+      { id: `t1`, label: `Тема 1 · Предмет, категории и функции религиоведения (1-mavzu)` },
+      { id: `t2`, label: `Тема 2 · Национальные религии: индуизм, джайнизм, конфуцианство, синто, иудаизм (2-mavzu)` },
+      { id: `t3`, label: `Тема 3 · Буддизм (3-mavzu)` },
+      { id: `t4`, label: `Тема 4 · Христианство (4-mavzu)` },
+      { id: `t6`, label: `Тема 6 · Ислам: Коран, хадисы, шариат и течения (6-mavzu)` },
+      { id: `t7`, label: `Тема 7 · Фикх, суннитские мазхабы и основы суфизма (7-mavzu)` },
+      { id: `t8`, label: `Тема 8 · Свобода совести, суфизм в Средней Азии и современные течения (8-mavzu)` }
+    ];
+
+    const QUESTIONS = [
+      // Тема 1 (19)
+      { id: `t1-1`, topic: `t1`, num: 1, q: `Dinshunoslik fani nimani o‘rganadi?`, a: `Dinshunoslik — dinlar tarixi, ular bilan bog‘liq jarayonlar hamda dinning inson hayotining turli jabhalari bilan o‘zaro ta’sirlashuvini o‘rganadigan fandir.` },
+      { id: `t1-2`, topic: `t1`, num: 2, q: `Teologiya so’zining ma’nosi nima?`, a: `Teologiya — xudoning mohiyati va irodasi haqidagi diniy ta’limotlar majmui bo‘lib, yunoncha theos (xudo) va logiya (ta’limot) so‘zlaridan kelib chiqqan.` },
+      { id: `t1-3`, topic: `t1`, num: 3, q: `Aqida tushunchasi nimani anglatadi?`, a: `Aqida — dindorlar uchun majburiy hisoblangan, shubha va muhokamasiz e’tiqod qilinishi lozim bo‘lgan diniy talablar majmuidir.` },
+      { id: `t1-4`, topic: `t1`, num: 4, q: `Dinshunoslik fanining predmeti nimadan iborat?`, a: `Dinshunoslik fanining predmeti dinlar va ularning tarixiy shakllanish jarayonlaridan iborat.` },
+      { id: `t1-5`, topic: `t1`, num: 5, q: `Dinshunoslik fanida qanday asosiy kategoriyalar mavjud?`, a: `Dinshunoslik fanining asosiy kategoriyalariga «yaxshilik va yomonlik», «ezgulik va yovuzlik», «adolat va adolatsizlik» tushunchalari kiradi.` },
+      { id: `t1-6`, topic: `t1`, num: 6, q: `Dinning kommunikativ funksiyasi nimadan iborat?`, a: `Kommunikativ funksiya muloqot va shaxslararo aloqalarning muayyan tipini ta’minlaydi.` },
+      { id: `t1-7`, topic: `t1`, num: 7, q: `Kommunikativ funksiya jamiyat taraqqiyotiga qanday hissa qo‘shadi?`, a: `U jamiyatning jipslashuvi va yaxlitligiga ko‘maklashadi, ijtimoiy birlikni mustahkamlaydi.` },
+      { id: `t1-8`, topic: `t1`, num: 8, q: `Dinning tartibga solish funksiyasi nimani anglatadi?`, a: `Tartibga solish funksiyasi odamlar xulq-atvorini tartibga soluvchi me’yorlar va qoidalarni belgilaydi.` },
+      { id: `t1-9`, topic: `t1`, num: 9, q: `Dinning kompensatorlik funksiyasi nimadan iborat?`, a: `Kompensatorlik funksiyasi yetishmayotgan axborot, diqqat-e’tibor va g‘amxo‘rlik o‘rnini to‘ldiradi.` },
+      { id: `t1-10`, topic: `t1`, num: 10, q: `Politeizm nima va uning asosiy belgisi nimada?`, a: `Politeizm — ko‘pxudolik bo‘lib, bunda bir vaqtning o‘zida bir nechta xudolarning mavjudligiga ishoniladi.` },
+      { id: `t1-11`, topic: `t1`, num: 11, q: `Monoteizm tushunchasi qanday e’tiqodni ifodalaydi?`, a: `Monoteizm — yakkaxudolik bo‘lib, unda faqat bitta mutlaq Xudoning mavjudligi e’tirof etiladi.` },
+      { id: `t1-12`, topic: `t1`, num: 12, q: `Enoteizm (genoteizm) politeizmdan nimasi bilan farq qiladi?`, a: `Enoteizm ko‘pxudolikni inkor qilmaydi, biroq ko‘plab xudolardan faqat bittasini tanlab unga sig‘inishni taklif etadi.` },
+      { id: `t1-13`, topic: `t1`, num: 13, q: `Totemizm nima va bu atama qanday ma’noni anglatadi?`, a: `Totemizm diniy tasavvurlarning eng qadimgi shakllaridan biri bo‘lib, hindular tilida «urug‘» va «kelib chiqish» ma’nolarini anglatadi.` },
+      { id: `t1-14`, topic: `t1`, num: 14, q: `Animizm tushunchasi nimani bildiradi?`, a: `Animizm lotincha “anima” so‘zidan kelib chiqqan bo‘lib, «ruh», «jon» degan ma’noni anglatadi va barcha narsalarda ruh mavjudligiga ishonishni ifodalaydi.` },
+      { id: `t1-15`, topic: `t1`, num: 15, q: `Fetishizm qanday e’tiqod shakli hisoblanadi?`, a: `Fetishizm — jonsiz narsalarni g‘ayritabiiy xususiyatga ega deb hisoblash va ularga sig‘inishga asoslangan e’tiqod shaklidir.` },
+      { id: `t1-16`, topic: `t1`, num: 16, q: `Shamanizm atamasi qayerdan kelib chiqqan va nimani anglatadi?`, a: `Shamanizm «shomon» so‘zidan kelib chiqqan bo‘lib, tungus tilida «o‘ta hayajonlangan» yoki «jazavali kishi» degan ma’nolarni anglatadi.` },
+      { id: `t1-17`, topic: `t1`, num: 17, q: `Jahon dinlari deganda nima tushuniladi?`, a: `Jahon dinlari — dunyoda eng ko‘p tarqalgan, kishilarning millati va irqidan qat’i nazar e’tiqod qilishlari mumkin bo‘lgan dinlardir.` },
+      { id: `t1-18`, topic: `t1`, num: 18, q: `Nima sababdan jahon dinlari millat dinlaridan farqlanadi?`, a: `Chunki jahon dinlari muayyan millatga xos bo‘lmay, turli xalqlar va irqlar tomonidan qabul qilinishi mumkin.` },
+      { id: `t1-19`, topic: `t1`, num: 19, q: `Jahon dinlarining keng tarqalishiga nima omil bo‘lgan?`, a: `Ularning universal g‘oyalari, umumiy axloqiy qadriyatlarni targ‘ib qilishi va turli xalqlar hayotiga moslasha olishi keng tarqalishiga sabab bo‘lgan.` },
+
+      // Тема 2 (28)
+      { id: `t2-1`, topic: `t2`, num: 1, q: `Milliy dinlar deganda nima tushuniladi?`, a: `Milliy dinlar — o‘z mazmun-mohiyati bilan asosan bir millatga mansub xalqlar e’tiqod qiladigan dinlardir.` },
+      { id: `t2-2`, topic: `t2`, num: 2, q: `Dastlabki milliy dinlar qaysi ijtimoiy tuzum sharoitida vujudga kelgan?`, a: `Dastlabki milliy dinlar quldorlik jamiyati sharoitida vujudga kelgan.` },
+      { id: `t2-3`, topic: `t2`, num: 3, q: `Ko‘p xudolik milliy dinlarga misol keltiring.`, a: `Qadimgi grek dini ko‘p xudolikka asoslangan milliy dinlarga yaqqol misol bo‘la oladi.` },
+      { id: `t2-4`, topic: `t2`, num: 4, q: `Hinduizm qayerda vujudga kelgan?`, a: `Hinduizm Hindistonda vujudga kelgan bo‘lib, hindlarning milliy dini hisoblanadi va unga aholining katta qismi (taxminan 90 foizi) e’tiqod qiladi.` },
+      { id: `t2-5`, topic: `t2`, num: 5, q: `Hinduizm qaysi diniy jarayonlar natijasida shakllangan?`, a: `Hinduizm eramizdan oldin mavjud bo‘lgan braxmanizm, vedalar, totemizm va animizm kabi diniy e’tiqodlar evolyutsiyasi natijasida shakllangan.` },
+      { id: `t2-6`, topic: `t2`, num: 6, q: `Hinduizm qanday diniy tizim hisoblanadi?`, a: `Hinduizm politeistik din bo‘lib, unda ko‘p xudolik elementlari saqlanib qolgan.` },
+      { id: `t2-7`, topic: `t2`, num: 7, q: `Hinduizmda bosh xudo kim deb e’tirof etiladi va yana qaysi xudolarga e’tiqod qilinadi?`, a: `Hinduizmda bosh xudo sifatida Braxman e’tirof etiladi, shuningdek hindlar Vishnu va Shiva xudolariga ham e’tiqod qiladilar.` },
+      { id: `t2-8`, topic: `t2`, num: 8, q: `Hinduizm ta’limotida “trimurti” tushunchasi qanday talqin qilinadi?`, a: `“Trimurti” — xudoning uch qiyofada namoyon bo‘lishi bo‘lib, u eng oliy, yakka xudoning uch xil xususiyati sifatida talqin qilinadi.` },
+      { id: `t2-9`, topic: `t2`, num: 9, q: `Hinduizm ta’limoti jamiyat tuzilishini qanday aks ettiradi?`, a: `Hinduizm ta’limoti jamiyatning tabaqalarga bo‘linishini aks ettiradi va insonning ijtimoiy o‘rni hamda burchlarini diniy jihatdan asoslab beradi.` },
+      { id: `t2-10`, topic: `t2`, num: 10, q: `Hinduizmda karma qonuniyati nimani tushuntiradi?`, a: `Karma qonuniyati insonning har bir xatti-harakati uning taqdiriga va kelajakdagi hayotiga ta’sir ko‘rsatishini tushuntiradi.` },
+      { id: `t2-11`, topic: `t2`, num: 11, q: `Dharma va artxa tushunchalari nimani anglatadi?`, a: `Dharma — oila va jamiyatda diniy talablarni to‘liq bajarishni, artxa esa foydali ishlar qilish va zarur moddiy ne’matlarga ega bo‘lishni anglatadi.` },
+      { id: `t2-12`, topic: `t2`, num: 12, q: `Karma va moksha tushunchalarining mazmuni nimada?`, a: `Karma — muhabbat va his-tuyg‘ularni qondirishga erishishni, moksha esa qayta tug‘ilish va o‘zgarishlar zanjiridan butunlay ozod bo‘lishni anglatadi.` },
+      { id: `t2-13`, topic: `t2`, num: 13, q: `Hinduizmning eng qadimgi muqaddas yozuvlari qaysilar va ular qachon paydo bo‘lgan?`, a: `Hinduizmning eng qadimgi muqaddas yozuvlari Vedalar bo‘lib, ular eramizdan avvalgi II mingyillikning o‘rtalaridan boshlab paydo bo‘lgan.` },
+      { id: `t2-14`, topic: `t2`, num: 14, q: `“Veda” so‘zi qanday ma’noni anglatadi?`, a: `“Veda” so‘zi “bilimlar” degan ma’noni anglatadi.` },
+      { id: `t2-15`, topic: `t2`, num: 15, q: `Jaynizm dini qachon va qayerda paydo bo‘lgan?`, a: `Jaynizm Hindistonda eramizdan oldingi VI asrda paydo bo‘lgan milliy dindir.` },
+      { id: `t2-16`, topic: `t2`, num: 16, q: `Jaynizm nomi nimadan kelib chiqqan va uning asoschisi kim hisoblanadi?`, a: `Jaynizm nomi yarim afsonaviy payg‘ambar — jin nomi bilan bog‘liq bo‘lib, dinning asoschisi sifatida shu payg‘ambar e’tiqod qilinadi.` },
+      { id: `t2-17`, topic: `t2`, num: 17, q: `Jaynizm qaysi diniy-ijtimoiy tizimga qarshi vujudga kelgan?`, a: `Jaynizm braxmanizmdagi kishilarni tabaqalarga ajratish va ijtimoiy tengsizlikni ilohiylashtiruvchi tizimga qarshi vujudga kelgan.` },
+      { id: `t2-18`, topic: `t2`, num: 18, q: `Jaynizm ta’limotida nechta payg‘ambarga sig‘inish talab etiladi va eng muhim payg‘ambar kim?`, a: `Jaynizm ta’limotida 24 ta payg‘ambarga sig‘inish talab etiladi, ulardan eng muhimi oxirgi payg‘ambar — Vardhamana Maxavira hisoblanadi.` },
+      { id: `t2-19`, topic: `t2`, num: 19, q: `Konfutsiychilik qachon va qayerda paydo bo‘lgan?`, a: `Konfutsiychilik qadimgi Xitoyda eramizdan avvalgi VI–V asrlarda shakllangan.` },
+      { id: `t2-20`, topic: `t2`, num: 20, q: `Konfutsiylikning asoschisi kim?`, a: `Konfutsiylikning asoschisi Konfutsiy (Kun-tszi, mil.avv. 551–479) hisoblanadi.` },
+      { id: `t2-21`, topic: `t2`, num: 21, q: `Yahudiylik (iudaizm) dinining asoschisi kim hisoblanadi?`, a: `Yahudiylik dinining asoschisi sifatida Allohning payg‘ambari Hazrati Muso alayhissalom e’tirof etiladi.` },
+      { id: `t2-22`, topic: `t2`, num: 22, q: `“Iudaizm” atamasi qayerdan kelib chiqqan?`, a: `“Iudaizm” atamasi yahudiy qabilalar ittifoqiga kirgan 12 qabilaning eng kattasi — Iuda qabilasi nomidan kelib chiqqan.` },
+      { id: `t2-23`, topic: `t2`, num: 23, q: `Konfutsiychilik ta’limotining asosiy qonunlari nechta kitobda bayon qilingan?`, a: `Konfutsiychilikning asosiy qonunlari 13 ta kitobda bayon qilingan bo‘lib, ularning keng sharhi 40 jildda keltirilgan.` },
+      { id: `t2-24`, topic: `t2`, num: 24, q: `Shinto ta’limotining asosiy diniy manbai nima hisoblanadi?`, a: `Shinto ta’limotining asosi tabiiy kuchlar va hodisalarga sajda qilish bo‘lib, barcha mavjudot va narsalarda ma’naviy mohiyat — kami borligiga ishoniladi.` },
+      { id: `t2-25`, topic: `t2`, num: 25, q: `Shintoning asosiy ma’naviy tamoyili nimada namoyon bo‘ladi?`, a: `Shintoning asosiy ma’naviy tamoyili — tabiat va odamlar bilan uyg‘unlikda yashash, ya’ni inson o‘zini tabiatdan ajratmasdan, uning bir qismi sifatida anglashidir.` },
+      { id: `t2-26`, topic: `t2`, num: 26, q: `Kami tushunchasi va uning hayot–o‘lim sikliga munosabati qanday izohlanadi?`, a: `Kami o‘lmas bo‘lsa-da, tug‘ilish va o‘lim sikliga kiritilgan. Shu sababli dunyodagi barcha mavjudotlar doimiy yangilanish jarayonida bo‘ladi; ammo bu sikl abadiy emas, yer vayron bo‘lguncha davom etib, keyin boshqa shakllarga o‘tadi.` },
+      { id: `t2-27`, topic: `t2`, num: 27, q: `Yahudiylik ta’limotining asosiy manbasi nima hisoblanadi?`, a: `Yahudiylik ta’limotining asosiy manbasi Tavrot hisoblanadi.` },
+      { id: `t2-28`, topic: `t2`, num: 28, q: `Talmudda nechta buyruq va taqiqlar ko’rsatilgan?`, a: `Talmudda 613 ta buyruq va taqiqlar ko’rsatilgan.` },
+
+      // Тема 3 (31)
+      { id: `t3-1`, topic: `t3`, num: 1, q: `Buddaviylik dini qachon paydo bo’lgan?`, a: `Buddaviylik dini Mil.av. VI-V asrlarda Hindistonda vujudga kelgan.` },
+      { id: `t3-2`, topic: `t3`, num: 2, q: `Buddaviylik dini qayerda vujudga kelgan?`, a: `Hindistonda vujudga kelgan.` },
+      { id: `t3-3`, topic: `t3`, num: 3, q: `Buddaviylik diniga etiqod qiluvchilar soni qancha?`, a: `Buddaviylikka hozirgi davrda 700 mlndan ortiq kishi e’tiqod qiladi.` },
+      { id: `t3-4`, topic: `t3`, num: 4, q: `Buddaviylikning asoschisi kim bo’lgan?`, a: `Buddaviylikning asoschisi Siddhartha (sanskritcha “ezguliklar keltiruvchi”) Gautama.` },
+      { id: `t3-5`, topic: `t3`, num: 5, q: `Buddaviylikning asoschisi Sidhartha Gautama kim bo’lgan?`, a: `Sidhartha Gautama shaxzoda bo’lgan.` },
+      { id: `t3-6`, topic: `t3`, num: 6, q: `“Budda” so’zining ma’nosini toping?`, a: `“Budda” (sanskritcha – xotirjam, nurlangan, oliy haqiqatga erishgan) degan ma’noni bildiradi.` },
+      { id: `t3-7`, topic: `t3`, num: 7, q: `Buddaviylik dining muqaddas kitobining nomini toping?`, a: `Buddaviylik dining muqaddas kitobi “Tripitaka” deb nomlanadi.` },
+      { id: `t3-8`, topic: `t3`, num: 8, q: `“Tripitaka” so’zining ma’nosini toping?`, a: `“Tripitaka” so’zining ma’nosini sanskritcha – “Uch savat donolik” degan ma’noni bildiradi.` },
+      { id: `t3-9`, topic: `t3`, num: 9, q: `“Tipitaka”ning ilk qo‘lyozma nusxasi hozirda qayerda saqlanadi?`, a: `Hozirda “Tipitaka”ning ilk qo‘lyozma nusxasi Shri Lanka (Seylon) da saqlanadi.` },
+      { id: `t3-10`, topic: `t3`, num: 10, q: `Ruhning abadiyligi va tanadan tanaga ko‘chishi buddaviylikda qaysi tushuncha bilan ifodalanadi?`, a: `Ruhning abadiyligi va tanadan tanaga ko‘chishi buddaviylikda SANSARA tushunchasi bilan ifodalanadi.` },
+      { id: `t3-11`, topic: `t3`, num: 11, q: `Buddaviylikda eng yuqori mutlaq osoyishtalik hukm suradigan olam bo’lib unda inson barcha tashvishlardan xalos bo‘ladi, hech bir istak–xohish, ehtiroslarga o‘rin qolmaydigan olamni toping?`, a: `Buddaviylikda eng yuqori mutlaq osoyishtalik hukm suradigan olam bo’lib unda inson barcha tashvishlardan xalos bo‘ladi, hech bir istak–xohish, ehtiroslarga o‘rin qolmaydigan olam “nirvana” (sanskritcha – so‘lish, o‘chish) deb ataladi.` },
+      { id: `t3-12`, topic: `t3`, num: 12, q: `Buddaviylikda Jannat tushunchasi qaysi tushuncha bilan ifodalanadi?`, a: `Buddaviylikda Jannat tushunchasi “rupaloka” (sanskritcha – jannat) tushunchasi bilan ifodalanib istiqomat qiladigan joy hisoblanadi.` },
+      { id: `t3-13`, topic: `t3`, num: 13, q: `Buddaviylikda do’zah tushunchasi qaysi tushuncha bilan ifodalanadi?`, a: `Buddaviylikda do’zah tushunchasi “kamaloka” (sanskritcha – do‘zah) eng quyi olamdir. Bu yerda odamlar va hayvonlar yashaydi. Olamning bu qismida ruh qafasda yashaydi.` },
+      { id: `t3-14`, topic: `t3`, num: 14, q: `Buddaviylikning asosida necha haqiqat yotadi?`, a: `Buddaviylikning asosida 4 oliy haqiqat yotadi.` },
+      { id: `t3-15`, topic: `t3`, num: 15, q: `Buddaviylikda birinchi haqiqat nimani ifodalaydi?`, a: `Birinchi haqiqat: «Azob uqubat mavjuddir».` },
+      { id: `t3-16`, topic: `t3`, num: 16, q: `Buddaviylikda ikkinchi haqiqat nimani ifodalaydi?`, a: `Ikkinchi haqiqat: «qiynoqlarning sabablari mavjuddir».` },
+      { id: `t3-17`, topic: `t3`, num: 17, q: `Buddaviylikda uchinchi haqiqat nimani ifodalaydi?`, a: `Uchinchi haqiqat «qiynoqlarni tugatish mumkin».` },
+      { id: `t3-18`, topic: `t3`, num: 18, q: `Buddaviylikda to’rtinchi haqiqat nimani ifodalaydi?`, a: `To‘rtinchi haqiqat «qiynoqlardan qutilish yo‘li mavjuddir».` },
+      { id: `t3-19`, topic: `t3`, num: 19, q: `Buddaviylikda nechta asosiy oqim mavjud?`, a: `Buddaviylikda ikkita asosiy oqim mavjud.` },
+      { id: `t3-20`, topic: `t3`, num: 20, q: `Hinayana oqimining ma’nosini toping?`, a: `Hinayana oqimi (sanskrit tilida hinayana – kichik arava degan ma’noni anglatadi) xalos bo‘lishning tor yo‘li hisoblanadi.` },
+      { id: `t3-21`, topic: `t3`, num: 21, q: `Mahayana oqimining ma’nosini toping?`, a: `Mahayana (sanskrit tilida mahayana – katta arava, buyuk yo‘l degan ma’nolarni anglatadi) xalos bo‘lishning keng yo‘lidir.` },
+      { id: `t3-22`, topic: `t3`, num: 22, q: `Jahon buddistlari qardoshlari tashkiloti qachon tashkil topgan?`, a: `Jahon buddistlari qardoshlari tashkiloti 1950-yilda tuzilgan.` },
+      { id: `t3-23`, topic: `t3`, num: 23, q: `Neobuddizm qachon paydo bo’lgan?`, a: `Neobuddizm XX asrning 40–50–yillaridan boshlab keng tarqala boshlagan diniy–ideologik oqimdir.` },
+      { id: `t3-24`, topic: `t3`, num: 24, q: `Buddaviylikda Budda o‘tirgan daraxt qanday nomlandi?`, a: `Buddaviylikda Budda o‘tirgan daraxt Botha deb nomlanadi.` },
+      { id: `t3-25`, topic: `t3`, num: 25, q: `Buddaga dastlab necha kishi hamrohlik qiladi?`, a: `Buddaga dastlab 5 kishi hamroh bo‘ladi.` },
+      { id: `t3-26`, topic: `t3`, num: 26, q: `Buddaviylikning qaysi g’oyalari Xristian va Islom dinlariga ta’sir ko‘rsatgan?`, a: `Buddaviylikning oxirat to‘g‘risidagi, qayta tirilish, ruh va jonning o‘lmasligi, hayvonlarni azoblash gunohligi, qon to‘kmaslik kabi ta’limotlar buddaviylikdan keyingi dinlarga ta’sir ko’rsatgan.` },
+      { id: `t3-27`, topic: `t3`, num: 27, q: `Buddaviylik dini Markaziy Osiyoga qachon kirib kelgan?`, a: `Buddaviylik dini Mil. av III asrda – Kushonlar davrida Markaziy Osiyoga kirib kelgan (Tojikiston, O‘zbekiston).` },
+      { id: `t3-28`, topic: `t3`, num: 28, q: `Buddaviylikning Hindistonda keng tarqalishiga nima to’sqinlik qilgan?`, a: `Buddizm diniy ta’limotlar o‘rtasidagi kurashda hinduizm bilan raqobat qila olmagan. Hinduizm Hindistondan buddaviylikni siqib chiqargan.` },
+      { id: `t3-29`, topic: `t3`, num: 29, q: `Lamaizm qaysi asrlarda tarkib topgan?`, a: `Lamaizm VII-XIV asrlarda tarkib topgan.` },
+      { id: `t3-30`, topic: `t3`, num: 30, q: `Lamaizmda dindorlar va diniy tashkilotlarga kim rahbarlik qiladi?`, a: `Lamaizmda dindorlar va diniy tashkilotlarga bosh ruhoniy – dalay-lama rahbarlik qiladi.` },
+      { id: `t3-31`, topic: `t3`, num: 31, q: `Dalay-lama so’zining ma’nosini toping?`, a: `Dalay-lama (mo‘g‘ul-tibetchada – dengiz kabi buyuk degan ma’noni anglatadi).` },
+
+      // Тема 4 (28)
+      { id: `t4-1`, topic: `t4`, num: 1, q: `Xristianlik dini qachon vujudga kelgan?`, a: `Xristianlik milodiy I asrda Isroilda yahudiylik dini ta’sirida vujudga kelgan.` },
+      { id: `t4-2`, topic: `t4`, num: 2, q: `Xristianlik so’zining ma’nosini toping?`, a: `Xristianlik (yunoncha Xristos - "Moylangan", "Masih" siylangan) degan ma’noni bildiradi.` },
+      { id: `t4-3`, topic: `t4`, num: 3, q: `Xristianlik dini qayerda paydo bo’lgan?`, a: `Falastinda paydo bo’lgan.` },
+      { id: `t4-4`, topic: `t4`, num: 4, q: `Xristianlik diniga qancha odam e’tiqod qiladi?`, a: `Xristianlik diniga 2,4 milliardga yaqin odam e’tiqod qiladi.` },
+      { id: `t4-5`, topic: `t4`, num: 5, q: `Nechanchi yilda xristianlik Rim imperiyasining davlat dini darajasiga ko’tarildi?`, a: `325 yili xristianlikni Rim imperiyasining davlat dini darajasiga ko’tardi.` },
+      { id: `t4-6`, topic: `t4`, num: 6, q: `Nechanchi yilda Konstantin boshchiligida Nikey shahrida xristianlarning 1-jahon yig’ilishi bo’lib o’tdi?`, a: `325 yili Konstantin boshchiligida Nikey shahrida xristianlarning 1-jahon yig’ilishi bo’ldi.` },
+      { id: `t4-7`, topic: `t4`, num: 7, q: `325 yili Konstantin boshchiligida Nikey shahrida xristianlarning 1-jahon yig’ilishida qaysi masala o’rganiladi?`, a: `Xristianlarning 1-jahon yig’ilishida Xudoni uch shaxsning (ota xudo, muqaddas ruh, o’g’il xudo) birlikda ifodalanishi qabul qilindi.` },
+      { id: `t4-8`, topic: `t4`, num: 8, q: `Xristianlarning 2-jahon yig’ilishi qachon va qayerda o’tkazilgan?`, a: `Xristianlarning 2-jahon yig’ilishi 381 yil Konstantinopolda bo’lib o’tgan.` },
+      { id: `t4-9`, topic: `t4`, num: 9, q: `Qaysi hokim Iso Masihni tutib berganlarga pul va’da qiladi?`, a: `Yahudiya hokimi Pontiy Pilat Isoni tutib bergan kishiga 200 tilla pul berajagini e’lon qilgan.` },
+      { id: `t4-10`, topic: `t4`, num: 10, q: `Iso Masihni kim tutib bergan?`, a: `Iso Masihning eng yaqin apostoli Iuda sotqinlik qilib, uni tutib bergan.` },
+      { id: `t4-11`, topic: `t4`, num: 11, q: `Iso Masihni qiynab o’ldirish qaysi tog’da amalga oshirilgan?`, a: `Iso Masihni qiynab o’ldirish Golgofa tog’ida ijro etilgan.` },
+      { id: `t4-12`, topic: `t4`, num: 12, q: `Xristianlikning asosiy yo'nalishlari nechta?`, a: `Xristianlikning asosiy yo'nalishlari 3 ta.` },
+      { id: `t4-13`, topic: `t4`, num: 13, q: `Katoliklik oqimiga qancha odam e’tiqod qiladi?`, a: `Katoliklik oqimiga 1,2 milliardga yaqin dindorlar e’tiqod qiladi.` },
+      { id: `t4-14`, topic: `t4`, num: 14, q: `Pravoslavlik oqimiga qancha odam e’tiqod qiladi?`, a: `Pravoslavlik oqimiga taxminan 280 million odam e’tiqod qiladi.` },
+      { id: `t4-15`, topic: `t4`, num: 15, q: `Protestantizm oqimiga qancha odam e’tiqod qiladi?`, a: `Protestantizm oqimiga 800 millionga yaqin odam e’tiqod qiladi.` },
+      { id: `t4-16`, topic: `t4`, num: 16, q: `Nechanchi yilda xristian cherkovi katolik va pravoslavlarga bo'lingan edi?`, a: `1054 yilda xristian cherkovi katolik va pravoslavlarga bo'lingan.` },
+      { id: `t4-17`, topic: `t4`, num: 17, q: `Protestantizmning paydo bo'lishi nechanchi yilga to’g’ri keladi?`, a: `Protestantizmning paydo bo'lishi 1517-yilda yuz berdi.` },
+      { id: `t4-18`, topic: `t4`, num: 18, q: `Pravoslav so’zining ma’nosini toping?`, a: `Pravoslav (yunoncha — «to‘g‘ri muhokama, madh qilish») degan ma’noni bildiradi.` },
+      { id: `t4-19`, topic: `t4`, num: 19, q: `Katolik so’zining ma’nosini toping?`, a: `Katolik (yunon. “dunyoviy”) degan ma’noni bildiradi.` },
+      { id: `t4-20`, topic: `t4`, num: 20, q: `Xristianlikdagi qaysi yo’nalish Vatikandan turib boshqariladi?`, a: `Katolik yo’nalishi Vatikandan boshqariladi.` },
+      { id: `t4-21`, topic: `t4`, num: 21, q: `Katolik cherkovi qaysi turdagi Tavrotni e’tirof qiladi?`, a: `Katolik cherkovi faqat lotin tilida yozilgan Tavrotni e’tirof qiladi.` },
+      { id: `t4-22`, topic: `t4`, num: 22, q: `Protestantizm oqimining asoschisi kim?`, a: `Protestantizmning asoschisi Martin Lyuter.` },
+      { id: `t4-23`, topic: `t4`, num: 23, q: `Xristianlikning muqaddas manbasi?`, a: `Xristianlikning muqaddas manbasi Injil hisoblanadi.` },
+      { id: `t4-24`, topic: `t4`, num: 24, q: `“Xushxabar” deb tarjima qilingan nasroniylikning muqaddas kitobini toping?`, a: `“Xushxabar” deb tarjima qilingan nasroniylikning muqaddas kitobi Injil.` },
+      { id: `t4-25`, topic: `t4`, num: 25, q: `Pul evaziga gunohlarni kechirish - indulgensiya haqidagi ta‘limot qaysi dinda mavjud?`, a: `Pul evaziga gunohlarni kechirish - indulgensiya Xristianlik dinida mavjud.` },
+      { id: `t4-26`, topic: `t4`, num: 26, q: `«Iegova shohidlari» sektasiga kim asos solgan?`, a: `«Iegova shohidlari» sektasiga 1870 yilda amerikalik ishbilarmon Ch.T. Rassel tomonidan asos solingan.` },
+      { id: `t4-27`, topic: `t4`, num: 27, q: `Baptizm yo’nalishi qachon tashkil topgan?`, a: `Baptizm yo’nalishi XVII asr boshlarida vujudga kelgan.` },
+      { id: `t4-28`, topic: `t4`, num: 28, q: `Baptizm so’zining ma’nosini toping?`, a: `Baptizm so’zining ma’nosi (yunoncha «suvga cho’ktirish») degan ma’noni anglatadi.` },
+
+      // Тема 6 (33)
+      { id: `t6-1`, topic: `t6`, num: 1, q: `Qur’on so’zining ma’nosini ayting?`, a: `Qur’on so’zining ma’nosi qiroat qilmoq, o’qimoq degan ma’noni bildiradi.` },
+      { id: `t6-2`, topic: `t6`, num: 2, q: `Qur’on nechta suradan iborat?`, a: `Qur’on 114 ta sura (tizim, qator)dan iborat.` },
+      { id: `t6-3`, topic: `t6`, num: 3, q: `Qur’on necha qism “juz”dan iborat?`, a: `Qur’on 30 qism “juz”dan iborat.` },
+      { id: `t6-4`, topic: `t6`, num: 4, q: `Qur’ondagi eng katta sura nomini toping?`, a: `Qur’ondagi eng katta sura nomi Al-Baqara surasi hisoblanadi.` },
+      { id: `t6-5`, topic: `t6`, num: 5, q: `Qur’ondagi eng kichik sura nomini toping?`, a: `Qur’ondagi eng kichik sura nomi Al-Kavsar surasi hisoblanadi.` },
+      { id: `t6-6`, topic: `t6`, num: 6, q: `Qaysi xalifa davrida Qur’oni karim kitob holiga keltirilgan?`, a: `Xalifa Usmon davrida Qur’oni karim kitob holiga keltirilgan.` },
+      { id: `t6-7`, topic: `t6`, num: 7, q: `Mus’haf so’zining ma’nosini toping?`, a: `Mus’haf so’zining ma’nosini arabchada – o‘rama qog‘oz, pergament degan ma’nolarni anglatadi.` },
+      { id: `t6-8`, topic: `t6`, num: 8, q: `Qachon Qur’oni karim kitob holatiga keltirilgan?`, a: `651 yilda Qur’on kitob holatiga keltirilgan.` },
+      { id: `t6-9`, topic: `t6`, num: 9, q: `Hadis deb nimaga aytiladi?`, a: `Muhammad alayhissalomning aytgan so‘zlari, qilgan ishlari yoki u kishiga berilgan sifatlarni o‘zida mujassam qilgan rivoyatlar – hadislar deb aytiladi.` },
+      { id: `t6-10`, topic: `t6`, num: 10, q: `Shariat deb nimaga aytiladi?`, a: `Shariat (arabcha to‘g‘ri yo‘l, ilohiy yo‘l, qonunchilik demakdir) — islom diniy huquq qonun qoidalari va me’yorlari majmuasidir.` },
+      { id: `t6-11`, topic: `t6`, num: 11, q: `Fiqh deb nimaga aytiladi?`, a: `Fiqh — musulmon huquqi sifatida shariatning tarkibiy qismini tashkil etadi.` },
+      { id: `t6-12`, topic: `t6`, num: 12, q: `Ijmo’ deb nimaga aytiladi?`, a: `Ijmo’ — (arabcha yakdillik bilan qabul qilingan qaror). Qur’on va hadislarda aniq ko‘rsatma bo‘lmagan huquqiy masalalarni hal etishda faqih va mujtahidlarning to‘planib, yagona fikrdan hukm chiqarishi (fatvo berishi).` },
+      { id: `t6-13`, topic: `t6`, num: 13, q: `Qiyos deb nimaga aytiladi?`, a: `Qiyos — Qur’on va Sunnada uchramaydigan biror huquqiy masala, ulardagi shunga o‘xshash masala orqali berilgan yo‘l-yo‘riqqa, ko‘rsatmaga mantiqiy taqqoslash, o‘xshatish yo‘li bilan sharh, izoh etish asosida hukm yoki fatvo chiqarish.` },
+      { id: `t6-14`, topic: `t6`, num: 14, q: `Qur’oni karimning nozil bo’lishi necha yil davom etgan?`, a: `Qur’on nozil bo’lishi 23 yil davom etgan.` },
+      { id: `t6-15`, topic: `t6`, num: 15, q: `Imom al-Buxoriy qayerda qachon tug’ilgan?`, a: `Imom al-Buxoriy 810-yilda Buxoroda tug’ilgan.` },
+      { id: `t6-16`, topic: `t6`, num: 16, q: `Muhaddislar imomi, hadis ilmining sultoni degan martaba kimga berilgan?`, a: `Muhaddislar imomi, hadis ilmining sultoni deb Imom al-Buxoriy ulug’langan.` },
+      { id: `t6-17`, topic: `t6`, num: 17, q: `«Al-Jomi’ as-sahih» («Ishonchli to‘plam») deb nomlangan asar muallifi kim?`, a: `«Al-Jomi’ as-sahih» («Ishonchli to‘plam») deb nomlangan to’plam muallifi Imom al-Buxoriydir.` },
+      { id: `t6-18`, topic: `t6`, num: 18, q: `Mazhab so’zining ma’nosini toping?`, a: `Mazhab so’zining ma’nosini arabcha so’z bo’lib, «oqim», «yo‘l», «ta’limot» ma’nosini anglatadi.` },
+      { id: `t6-19`, topic: `t6`, num: 19, q: `Islomda dastlabki bo’linish natijasida qanday mazhablar paydo bo’ldi?`, a: `Islomda dastlabki bo’linish natijasida Sunniylik, Shialik va Xorijiylikka bo’lingan.` },
+      { id: `t6-20`, topic: `t6`, num: 20, q: `Xorijiylar so’zining ma’nosini toping?`, a: `Xorijiylar arabchada – chiqish, qarshi turish degan ma’nolarni anglatadi.` },
+      { id: `t6-21`, topic: `t6`, num: 21, q: `«al-Musnad» asari muallifi kim?`, a: `«al-Musnad» asari muallifi Imom Dorimiy hisoblanadi.` },
+      { id: `t6-22`, topic: `t6`, num: 22, q: `Muhammad alayhi salom vafotidan keyingi 4 ta xalifani sanab bering?`, a: `Muhammad alayhi salom vafotidan keyingi 4 ta xalifa: Abu Bakr Siddiq, Umar ibn Xattob, Usmon ibn Affon, Ali ibn Abu Tolib.` },
+      { id: `t6-23`, topic: `t6`, num: 23, q: `Xorijiylar yo‘nalishidan qanday guruhlar vujudga kelgan?`, a: `Xorijiylar yo‘nalishidan ibodiylar, sufritlar, azrakiylar kabi guruhlar paydo bo‘lgan.` },
+      { id: `t6-24`, topic: `t6`, num: 24, q: `Shia so’zining ma’nosini toping?`, a: `Shia so’zining ma’nosi arabchada shia – guruh, partiya, tarafdorlar degan ma’nolarni anglatadi.` },
+      { id: `t6-25`, topic: `t6`, num: 25, q: `Shialar va Xorijiylar yo’nalishi qaysi xalifa davrida paydo bo’ldi?`, a: `Shialar va Xorijiylar yo’nalishi Ali ibn Abu Tolib xalifalik davrida vujudga keldi.` },
+      { id: `t6-26`, topic: `t6`, num: 26, q: `Shialar Makka va Madinadan tashqari yana qaysi shaharlarni muqaddas deb ziyorat qilishadi?`, a: `Shialar Makka va Madinadan tashqari yana Karbalo va Najaf shaharlarini muqaddas deb ziyorat qilishadi.` },
+      { id: `t6-27`, topic: `t6`, num: 27, q: `Shialar hadislarni tan oladimi?`, a: `Shialar sunniylardan farqli o‘laroq, Muhammad payg‘ambar bilan bog‘liq hadislarni tan olmaydilar.` },
+      { id: `t6-28`, topic: `t6`, num: 28, q: `Shialar tan oladigan hadislar to’plami nima deb nomlanadi?`, a: `Shialar xalifa Ali va uning avlodlari bilan bog‘liq maxsus hadislar to’plamini tuzganlar va u «Axbor» deb nomlanadi.` },
+      { id: `t6-29`, topic: `t6`, num: 29, q: `Shialar ta’limotidagi iymonning beshta aqidasini ayting?`, a: `Shialar iymonning beshta aqidasi (Ollohning yagonaligi, adolat, oxirat va o‘lgandan keyin qayta tirilish, payg‘ambarlik, imomat)ni tan oladilar.` },
+      { id: `t6-30`, topic: `t6`, num: 30, q: `Ja’fariya yo’nalishi qaysi aqidaviy mazhabga tegishli?`, a: `Ja’fariya yo’nalishi Shia aqidaviy mazhabiga tegishli.` },
+      { id: `t6-31`, topic: `t6`, num: 31, q: `Sunniylik so’zining ma’nosini toping?`, a: `Sunniylik so’zining ma’nosini ortodoksal (grekchada – dindor, e’tiqodli, ya’ni, biron-bir ta’limotga, yo‘nalishga, dinga og‘ishmay amal qiluvchi degan ma’nolarni anglatadi).` },
+      { id: `t6-32`, topic: `t6`, num: 32, q: `Sunniylik yo’nalishidagi fiqhiy mazhablarni sanab bering?`, a: `Sunniylik yo’nalishidagi fiqhiy mazhablarga Hanafiylik, Molikiylik, Shofi’iylik, Hanbaliylik kiradi.` },
+      { id: `t6-33`, topic: `t6`, num: 33, q: `Kalom (arabchada – so‘z, nutq degan ma’nolarni anglatadi) ta’limoti qachon paydo bo’lgan va ilk namoyondalari kimlar?`, a: `Kalom ilmi X asrda paydo bo’lgan va ilk namoyondalari Imom al-Ash’ariy hamda Imom Maturidiy.` },
+
+      // Тема 7 (30)
+      { id: `t7-1`, topic: `t7`, num: 1, q: `Hanafiy mazhabining asoschisi kim?`, a: `Hanafiy mazhabining asoschisi Abu Hanifa (699-767).` },
+      { id: `t7-2`, topic: `t7`, num: 2, q: `Abu Hanifaning millati qaysi?`, a: `Abu Hanifaning millati Forsiy millati.` },
+      { id: `t7-3`, topic: `t7`, num: 3, q: `«Ashob al-hadis» oqimiga qaysi maktabi vakillari tomonidan asos solindi?`, a: `«Ashob al-hadis» oqimiga Hijozda Madina maktabi vakillari tomonidan asos solindi.` },
+      { id: `t7-4`, topic: `t7`, num: 4, q: `Molik ibn Anas qaysi yillarda yashagan?`, a: `Molik ibn Anas 712-795 yillarda yashagan.` },
+      { id: `t7-5`, topic: `t7`, num: 5, q: `Molikiy mazhabining asoschisi kim?`, a: `Molikiy mazhabining asoschisi Imom Molik.` },
+      { id: `t7-6`, topic: `t7`, num: 6, q: `Molik ibn Anasning mashhur asari qaysi?`, a: `Molik ibn Anasning mashhur «Kitob al-Muvatto‘» nomli asari mavjud.` },
+      { id: `t7-7`, topic: `t7`, num: 7, q: `Molik ibn Anas butun umri davomida qaysi shahardan chiqmagan?`, a: `Molik ibn Anas butun umri davomida Madina (qadimgi nomi Yasrib) shahridan chiqmagan.` },
+      { id: `t7-8`, topic: `t7`, num: 8, q: `Shofi’iy mazhabining asoschisi kim?`, a: `Shofi’iy mazhabining asoschisi Imom Shofi’iy.` },
+      { id: `t7-9`, topic: `t7`, num: 9, q: `Muhammad ibn Idris ash-Shofi’iy qaysi yillarda yashagan?`, a: `Muhammad ibn Idris ash-Shofi’iy 767-804 yillarda yashagan.` },
+      { id: `t7-10`, topic: `t7`, num: 10, q: `Imom Ahmad ibn Hanbal qaysi yillarda yashagan?`, a: `Imom Ahmad ibn Hanbal 781-855 yillarda yashagan.` },
+      { id: `t7-11`, topic: `t7`, num: 11, q: `Hanbaliy mazhabining asoschisi kim?`, a: `Hanbaliy mazhabining asoschisi Imomi Hanbal.` },
+      { id: `t7-12`, topic: `t7`, num: 12, q: `Imom Ahmad ibn Hanbal asari?`, a: `Imom Ahmad ibn Hanbal «al-Musnad» asarining muallifidir.` },
+      { id: `t7-13`, topic: `t7`, num: 13, q: `Islom dinida asosiy sunniy mazhablar 4 ta, bu qaysilar?`, a: `Islom dinida asosiy sunniy mazhablar 4 ta: 1. Hanafiya, 2. Molikiya, 3. Shofi’ya, 4. Hanbaliya.` },
+      { id: `t7-14`, topic: `t7`, num: 14, q: `Nechanchi asrlarga kelib fiqh ilmi o‘zining rivojlanish tarixida keyingi bosqich, ya’ni «taqlid davri»ga o‘tdi?`, a: `X-XII asrlarga kelib fiqh ilmi o‘zining rivojlanish tarixida keyingi bosqich, ya’ni «taqlid davri»ga o‘tdi.` },
+      { id: `t7-15`, topic: `t7`, num: 15, q: `Fiqh ilmi nima?`, a: `Fiqh ilmi islom huquqshunosligidir.` },
+      { id: `t7-16`, topic: `t7`, num: 16, q: `Qaysi asrlarda Movarounnahrda islomdagi ahl as-sunnaning Hanafiya mazhabi tarqala boshladi?`, a: `VIII asrning oxiri - IX asrning boshlarida Movarounnahrda islomdagi ahl as-sunnaning Hanafiya mazhabi tarqala boshladi.` },
+      { id: `t7-17`, topic: `t7`, num: 17, q: `Samarqand shaharida Hanafiya mazhabi ta’limoti asosida qaysi fiqh maktabi tarkib topdi?`, a: `Samarqand shaharlarida Hanafiya mazhabi ta’limoti asosida Movarounnahr fiqh maktabi tarkib topdi.` },
+      { id: `t7-18`, topic: `t7`, num: 18, q: `Samarqand fiqh maktabi rivojlanishida qaysi maktablarining ta’siri katta bo‘ldi?`, a: `Samarqand fiqh maktabi rivojlanishida Iroq va Xuroson maktablarining ta’siri katta bo‘ldi.` },
+      { id: `t7-19`, topic: `t7`, num: 19, q: `Buxoro fiqh maktabiga kim asos solgan?`, a: `Buxoro fiqh maktabiga al-Buxoriy asos solgan.` },
+      { id: `t7-20`, topic: `t7`, num: 20, q: `Samarqand ilmiy markazining shakllanishiga kimning xizmati katta bo‘ldi?`, a: `Samarqand ilmiy markazining shakllanishiga al-Juzjoniyning xizmati katta bo‘ldi.` },
+      { id: `t7-21`, topic: `t7`, num: 21, q: `Nechanchi asrlarga kelib, fiqh ilmi o‘zining yuksak taraqqiyotiga etishdi?`, a: `XI-XIII asrlarga kelib, fiqh ilmi o‘zining yuksak taraqqiyotiga etishdi.` },
+      { id: `t7-22`, topic: `t7`, num: 22, q: `Tasavvuf – nima?`, a: `Tasavvuf – islomdagi mistik oqimdir.` },
+      { id: `t7-23`, topic: `t7`, num: 23, q: `Mistitsizm, mistika so‘zlari qadimiy yunon tilidagi mystikos – qanday ma’noni bildiradi?`, a: `Mistitsizm, mistika so‘zlari qadimiy yunon tilidagi mystikos – «yashirin», «sirli» so‘zidan olingan bo‘lib, ilohiyat bilan bevosita muloqot qilish mumkinligi haqidagi ta’limot.` },
+      { id: `t7-24`, topic: `t7`, num: 24, q: `Sufiylik mualliflari ko‘pincha uning kelib chiqishini «suf» ya’ni qanday ma’noga ega?`, a: `Sufiylik mualliflari ko‘pincha uning kelib chiqishini «suf» («sof bo‘lmoq») o‘zagidan yoki «ahl as-suffa» (Payg‘ambarning Madinadagi uyi yaqinidagi suffaga yig‘iluvchi zohid kishilar)ga tegishli deb ta’kidlaydilar.` },
+      { id: `t7-25`, topic: `t7`, num: 25, q: `G‘arbiy Yevropa tadqiqotchilari tasavvufni qaysi so’z bilan izohlaydi?`, a: `G‘arbiy Yevropa tadqiqotchilari to XX asrga qadar Sufizmning kelib chiqishini yunoncha – «hikmat» (sophia) so‘zidan kelib chiqqan degan fikrga moyil bo‘lishgan.` },
+      { id: `t7-26`, topic: `t7`, num: 26, q: `Ibn Xaldunning qaysi asarida suf so’zi “jun mato” degan ma’noda keltirilgan?`, a: `Ibn Xaldunning “Muqaddima” asarida suf so’zi “jun mato” degan ma’noda keltirilgan.` },
+      { id: `t7-27`, topic: `t7`, num: 27, q: `Sufiylikning ilk namoyandalari deb Payg‘ambarning qaysi sahobalari hisoblanadi?`, a: `Sufiylikning ilk namoyandalari deb Payg‘ambarning Abu Dardo, Abu Zar, Huzayfa kabi sahobalari hisoblanadi.` },
+      { id: `t7-28`, topic: `t7`, num: 28, q: `Islomdagi mistik-asketik oqimning shakllanishi nechanchi asrga tegishli?`, a: `Islomdagi mistik-asketik oqimning shakllanishi VIII asrning o‘rtalari-IX asrning boshlariga tegishli.` },
+      { id: `t7-29`, topic: `t7`, num: 29, q: `Movarounnahrga sufiylik qaysi hudud orqali kirib keldi?`, a: `Movarounnahrga sufiylik Xuroson orqali kirib keldi.` },
+      { id: `t7-30`, topic: `t7`, num: 30, q: `Movarounnahrda sufiylik oqimi kimning shaxsidan boshlanadi?`, a: `Movarounnahrda sufiylik oqimi shayx Yusuf Hamadoniy (v. 1140-41 y.) shaxsidan boshlanadi.` },
+
+      // Тема 8 (25)
+      { id: `t8-1`, topic: `t8`, num: 1, q: `O’zbеkistоnda qancha diniy kоnfеssiya mavjud?`, a: `O’zbеkistоnda 16 ta diniy kоnfеssiya mavjud.` },
+      { id: `t8-2`, topic: `t8`, num: 2, q: `Islom dinining asosiy bayramlari qaysilar?`, a: `Islom dinining asosiy bayramlari Ramazon hayiti, Qurbon hayiti hisoblanadi.` },
+      { id: `t8-3`, topic: `t8`, num: 3, q: `Vijdоn erkinligi va diniy tashkilоtlar to’g’risidagi qоnun qachоn qabul qilingan?`, a: `Vijdоn erkinligi va diniy tashkilоtlar to’g’risidagi qоnun 2021-yil 4-mayda qabul qilingan.` },
+      { id: `t8-4`, topic: `t8`, num: 4, q: `Xizbut-taxrir oqimiga qachon asos solingan?`, a: `Xizbut-taxrir oqimiga 1953-yilda asos solingan.` },
+      { id: `t8-5`, topic: `t8`, num: 5, q: `«Hamma uchun vijdon erkinligi kafolatlanadi. Har bir inson xohlagan dinga e'tiqod qilish yoki hech qaysi dinga e'tiqod qilmaslik huquqiga ega. Diniy qarashlarni majburan singdirishga yo‘l qo‘yilmaydi». Bu qonun konstitutsiyamizning qaysi moddada keltirilgan?`, a: `Bu qonun konstitutsiyamizning 35-moddasida keltirilgan.` },
+      { id: `t8-6`, topic: `t8`, num: 6, q: `Bahoiylik oqimi qayerda vujudga kelgan?`, a: `Bahoiylik oqimi Eronda vujudga kelgan.` },
+      { id: `t8-7`, topic: `t8`, num: 7, q: `ISESCO tomonidan qachon Toshkent shahriga “Islom madaniyatining poytaxti" maqomi berildi?`, a: `ISESCO tomonidan 2007-yilda Toshkent shahriga “Islom madaniyatining poytaxti" maqomi berildi.` },
+      { id: `t8-8`, topic: `t8`, num: 8, q: `O’zbekistonda diniy tashkilotlar, muassasalar qaysi organ tomonidan ro’yxatga olinadi?`, a: `O’zbekistonda diniy tashkilotlar, muassasalar Adliya vazirligi tomonidan ro’yxatga olinadi.` },
+      { id: `t8-9`, topic: `t8`, num: 9, q: `O’zbekiston Respublikasi Vazirlar Mahkamasi huzuridagi O’zbekiston Islom sivilizatsiyasi markazi qachon tashkil etildi?`, a: `O’zbekiston Respublikasi Vazirlar Mahkamasi huzuridagi O’zbekiston Islom sivilizatsiyasi markazi 2017-yilda tashkil etildi.` },
+      { id: `t8-10`, topic: `t8`, num: 10, q: `Hоzirda BMTning tеrrоrizmgа qаrshi turishgа qаrаtilgаn hujjatlari soni nechta?`, a: `Hоzir BMTning tеrrоrizmgа qаrshi turishgа qаrаtilgаn 13 ta hujjati bor.` },
+      { id: `t8-11`, topic: `t8`, num: 11, q: `Baxshillochilik harakati qayerda vujudga kelgan?`, a: `Baxshillochilik harakati O’zbekistonda mustaqillik yillarida vujudga kelgan.` },
+      { id: `t8-12`, topic: `t8`, num: 12, q: `“dil ba yoru, dast ba kor” g‘oyasini ilgari surgan tasavvuf vakilini toping?`, a: `“dil ba yoru, dast ba kor” g‘oyasini Bahouddin Naqshband ilgari surgan.` },
+      { id: `t8-13`, topic: `t8`, num: 13, q: `Kubroviya tariqati qayerda paydo bo’lgan asoschisi kim?`, a: `Kubroviya tariqati Xorazmshohlar davlatida paydo bo‘lgan va asoschisi Najmiddin Kubro.` },
+      { id: `t8-14`, topic: `t8`, num: 14, q: `Qaysi so‘z «yuborish», «vazifa topshirish» degan ma’noni anglatadi?`, a: `Missionerlik so‘zi «yuborish», «vazifa topshirish» degan ma’noni anglatadi.` },
+      { id: `t8-15`, topic: `t8`, num: 15, q: `Ahmadiylik oqimi qayerda vujudga kelgan?`, a: `Ahmadiylik oqimi Hindistonda (hozirgi Pokiston hududidagi Panjob viloyatida) vujudga kelgan.` },
+      { id: `t8-16`, topic: `t8`, num: 16, q: `Tasavvuf tushunchasi va mohiyatini ayting?`, a: `Tasavvuf (so‘fizm) – islomdagi ruhiy-ma’naviy ta’limot bo‘lib, insonni Allohga yaqinlashish, qalbni poklash, nafsni tiyish va komillikka erishishga chorlaydi.` },
+      { id: `t8-17`, topic: `t8`, num: 17, q: `So‘fizmning asosiy g‘oyalari va maqsadini ayting?`, a: `G’oyalari: Nafsni poklash, Allohni zikr qilish, Dunyo havasidan voz kechish, Ichki komillikka erishish. Maqsadi: Allohga yaqinlashish va komil inson bo‘lish.` },
+      { id: `t8-18`, topic: `t8`, num: 18, q: `Markaziy Osiyoda yuzaga kelgan asosiy tasavvuf tariqatlarni ayting?`, a: `Markaziy Osiyoda yuzaga kelgan asosiy tasavvuf tariqatlari Yassaviya, Kubroviya va Naqshbandiya kiradi.` },
+      { id: `t8-19`, topic: `t8`, num: 19, q: `«Ma’rifatchilar» jamoasiga qachon kim tomonidan asos solingan?`, a: `«Ma’rifatchilar» jamoasiga 1990-yillarning o‘rtasida Farg‘ona viloyati Toshloq tumanida yashovchi Bahodir Mamajonov tomonidan asos solingan.` },
+      { id: `t8-20`, topic: `t8`, num: 20, q: `«Shohidiylar» jamoasiga qachon kim tomonidan asos solingan?`, a: `«Shohidiylar» jamoasiga 1990-yillarning boshida diniy ma’lumotga ega bo‘lmagan andijonlik Karimov Xabib asos solgan.` },
+      { id: `t8-21`, topic: `t8`, num: 21, q: `Islom hamkorlik tashkiloti (IHT)ga qachon asos solingan?`, a: `Islom hamkorlik tashkiloti (IHT)ga Islom mamlakatlari davlat va hukumat boshliqlarining 1-konferensiyasida (1969 yilda, Rabot sh., Marokash) asos solingan.` },
+      { id: `t8-22`, topic: `t8`, num: 22, q: `«Оmmaviy aхbоrоt vоsitalari tеrrоrchilar uchun kislоrоd vazifasini o‘taydi», dеgan fikr kimga tegishli?`, a: `Buyuk Britaniya sоbiq Bоsh vaziri Margarеt Tеtchеr «Оmmaviy aхbоrоt vоsitalari tеrrоrchilar uchun kislоrоd vazifasini o‘taydi», dеgan edi.` },
+      { id: `t8-23`, topic: `t8`, num: 23, q: `Prozelitizm nima?`, a: `Prozelitizm — bu biror din yoki e’tiqodni faol tarzda boshqalarga targ‘ib qilish va ularni o‘z diniga o‘tkazishga intilish jarayonidir.` },
+      { id: `t8-24`, topic: `t8`, num: 24, q: `Sekta — deganda nima tushuniladi?`, a: `Sekta — bu mavjud din yoki ta’limotdan ajralib chiqqan kichik diniy guruh bo‘lib, o‘ziga xos qarash va qoidalarga ega bo‘ladi.` },
+      { id: `t8-25`, topic: `t8`, num: 25, q: `«Ekstremizm» so’zi qanday ma’noni anglatadi?`, a: `«Ekstremizm» (lotin. «aql bovar qilmas darajada», «haddan oshish») jamiyatda qabul qilingan qonun-qoidalarga zid radikal qarash va harakatlarni anglatadi.` }
+    ];
+
+    const TOPIC_MAP = {};
+    TOPICS.forEach(t => { TOPIC_MAP[t.id] = t.label; });
+
+    const QUESTION_MAP = {};
+    QUESTIONS.forEach(item => { QUESTION_MAP[item.id] = item; });
+
+    const DEFAULT_ORDER = QUESTIONS.map(item => item.id);
+
+    let appState = {
+      topic: `all`,
+      status: `all`,
+      search: ``,
+      mode: `list`,
+      hideAnswers: false,
+      isShuffled: false,
+      order: DEFAULT_ORDER.slice(),
+      learnedIds: [],
+      revealedIds: [],
+      flashcardIndex: 0,
+      flashcardRevealed: false
+    };
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function normalizeForSearch(text) {
+      return String(text)
+        .toLowerCase()
+        .replace(/[‘’`ʻ']/g, `'`);
+    }
+
+    function populateTopicSelect() {
+      const select = document.getElementById(`topic-select`);
+      if (!select) return;
+      TOPICS.forEach(t => {
+        const count = QUESTIONS.filter(q => q.topic === t.id).length;
+        const opt = document.createElement(`option`);
+        opt.value = t.id;
+        opt.textContent = `${t.label} · ${count}`;
+        select.appendChild(opt);
+      });
+    }
+
+    function getFilteredQuestions() {
+      const learnedSet = new Set(appState.learnedIds);
+      const query = normalizeForSearch(appState.search.trim());
+      const result = [];
+
+      for (let i = 0; i < appState.order.length; i++) {
+        const id = appState.order[i];
+        const item = QUESTION_MAP[id];
+        if (!item) continue;
+        if (appState.topic !== `all` && item.topic !== appState.topic) continue;
+        const isLearned = learnedSet.has(item.id);
+        if (appState.status === `learned` && !isLearned) continue;
+        if (appState.status === `unlearned` && isLearned) continue;
+        if (query) {
+          const hayQ = normalizeForSearch(item.q);
+          const hayA = normalizeForSearch(item.a);
+          if (!hayQ.includes(query) && !hayA.includes(query)) continue;
+        }
+        result.push(item);
+      }
+      return result;
+    }
+
+    function updateStats(filteredCount) {
+      const total = QUESTIONS.length;
+      const learned = appState.learnedIds.length;
+      const pct = total > 0 ? Math.round((learned / total) * 100) : 0;
+
+      const elTotal = document.getElementById(`stat-total`);
+      const elVisible = document.getElementById(`stat-visible`);
+      const elLearned = document.getElementById(`stat-learned`);
+      const elPercent = document.getElementById(`stat-percent`);
+      const elBar = document.getElementById(`progress-bar`);
+      const elFill = document.getElementById(`progress-fill`);
+
+      if (elTotal) elTotal.textContent = String(total);
+      if (elVisible) elVisible.textContent = String(filteredCount);
+      if (elLearned) elLearned.textContent = String(learned);
+      if (elPercent) elPercent.textContent = `${pct}%`;
+      if (elBar) elBar.setAttribute(`aria-valuenow`, String(pct));
+      if (elFill) elFill.style.width = `${pct}%`;
+    }
+
+    function updateControlsUI() {
+      const topicEl = document.getElementById(`topic-select`);
+      const statusEl = document.getElementById(`status-select`);
+      const searchEl = document.getElementById(`search-input`);
+      const toggleAllBtn = document.getElementById(`btn-toggle-all-answers`);
+      const toggleAllLabel = document.getElementById(`toggle-all-label`);
+      const restoreBtn = document.getElementById(`btn-restore-order`);
+      const orderIndicator = document.getElementById(`order-indicator`);
+      const tabList = document.getElementById(`tab-list`);
+      const tabFlash = document.getElementById(`tab-flashcard`);
+
+      if (topicEl && topicEl.value !== appState.topic) topicEl.value = appState.topic;
+      if (statusEl && statusEl.value !== appState.status) statusEl.value = appState.status;
+      if (searchEl && searchEl.value !== appState.search) searchEl.value = appState.search;
+
+      if (toggleAllBtn) {
+        toggleAllBtn.classList.toggle(`btn-active`, appState.hideAnswers);
+        toggleAllBtn.classList.toggle(`hidden`, appState.mode === `flashcard`);
+      }
+      if (toggleAllLabel) {
+        toggleAllLabel.textContent = appState.hideAnswers ? `Показать все ответы` : `Скрыть ответы`;
+      }
+      if (restoreBtn) {
+        restoreBtn.disabled = !appState.isShuffled;
+      }
+      if (orderIndicator) {
+        orderIndicator.textContent = appState.isShuffled
+          ? `Порядок: перемешанный`
+          : `Порядок: исходный (по темам)`;
+      }
+      if (tabList) {
+        tabList.setAttribute(`aria-selected`, appState.mode === `list` ? `true` : `false`);
+      }
+      if (tabFlash) {
+        tabFlash.setAttribute(`aria-selected`, appState.mode === `flashcard` ? `true` : `false`);
+      }
+    }
+
+    function renderListView(filtered) {
+      const listEl = document.getElementById(`list-view`);
+      if (!listEl) return;
+
+      const learnedSet = new Set(appState.learnedIds);
+      const revealedSet = new Set(appState.revealedIds);
+      const htmlParts = [];
+
+      for (let i = 0; i < filtered.length; i++) {
+        const item = filtered[i];
+        const isLearned = learnedSet.has(item.id);
+        const showAnswer = !appState.hideAnswers || revealedSet.has(item.id);
+        const topicShort = TOPIC_MAP[item.topic] ? TOPIC_MAP[item.topic].split(` (`)[0] : item.topic;
+
+        htmlParts.push(`
+          <article class="qa-card${isLearned ? ` is-learned` : ``}" data-id="${escapeHtml(item.id)}">
+            <div class="qa-card-head">
+              <div class="qa-meta">
+                <span class="tag-neutral">№ ${i + 1} · Исходный ${item.num}</span>
+                <span class="tag-sage">${escapeHtml(topicShort)}</span>
+              </div>
+              <button type="button"
+                class="btn ${isLearned ? `btn-learned` : ``}"
+                onclick="toggleLearned('${escapeHtml(item.id)}')"
+                aria-pressed="${isLearned ? `true` : `false`}">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                ${isLearned ? `Изучено` : `Отметить изученным`}
+              </button>
+            </div>
+            <h2 class="qa-question">${escapeHtml(item.q)}</h2>
+            ${showAnswer ? `
+              <div class="qa-answer-box">
+                <span class="qa-answer-label">Ответ</span>
+                <p class="qa-answer-text">${escapeHtml(item.a)}</p>
+              </div>
+            ` : ``}
+            ${appState.hideAnswers ? `
+              <div class="qa-card-actions">
+                <button type="button" class="btn" onclick="toggleCardAnswer('${escapeHtml(item.id)}')">
+                  ${showAnswer ? `Скрыть ответ` : `Показать ответ`}
+                </button>
+              </div>
+            ` : ``}
+          </article>
+        `);
+      }
+
+      listEl.innerHTML = htmlParts.join(``);
+    }
+
+    function renderFlashcardView(filtered) {
+      const container = document.getElementById(`flashcard-container`);
+      if (!container) return;
+
+      if (filtered.length === 0) {
+        container.innerHTML = ``;
+        return;
+      }
+
+      if (appState.flashcardIndex >= filtered.length) {
+        appState.flashcardIndex = 0;
+      }
+      if (appState.flashcardIndex < 0) {
+        appState.flashcardIndex = filtered.length - 1;
+      }
+
+      const item = filtered[appState.flashcardIndex];
+      const learnedSet = new Set(appState.learnedIds);
+      const isLearned = learnedSet.has(item.id);
+      const topicShort = TOPIC_MAP[item.topic] ? TOPIC_MAP[item.topic].split(` (`)[0] : item.topic;
+
+      container.innerHTML = `
+        <div class="qa-card-head">
+          <div class="qa-meta">
+            <span class="tag-neutral">Карточка ${appState.flashcardIndex + 1} из ${filtered.length}</span>
+            <span class="tag-sage">${escapeHtml(topicShort)}</span>
+          </div>
+          <button type="button"
+            class="btn ${isLearned ? `btn-learned` : ``}"
+            onclick="toggleLearned('${escapeHtml(item.id)}')"
+            aria-pressed="${isLearned ? `true` : `false`}">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            ${isLearned ? `Изучено` : `Отметить изученным`}
+          </button>
+        </div>
+
+        <div class="flashcard-body">
+          <h2 class="flashcard-question">${escapeHtml(item.q)}</h2>
+          ${appState.flashcardRevealed ? `
+            <div class="flashcard-answer">
+              <span class="qa-answer-label">Ответ</span>
+              <p class="qa-answer-text">${escapeHtml(item.a)}</p>
+            </div>
+          ` : ``}
+        </div>
+
+        <div class="flashcard-controls">
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="toggleFlashcardAnswer()">
+              ${appState.flashcardRevealed ? `Скрыть ответ` : `Показать ответ`}
+            </button>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn" onclick="prevFlashcard()" ${filtered.length <= 1 ? `disabled` : ``}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              Предыдущий
+            </button>
+            <button type="button" class="btn" onclick="nextFlashcard()" ${filtered.length <= 1 ? `disabled` : ``}>
+              Следующий
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const filtered = getFilteredQuestions();
+      updateStats(filtered.length);
+      updateControlsUI();
+
+      const listView = document.getElementById(`list-view`);
+      const flashView = document.getElementById(`flashcard-view`);
+      const emptyState = document.getElementById(`empty-state`);
+
+      if (filtered.length === 0) {
+        if (listView) listView.classList.add(`hidden`);
+        if (flashView) flashView.classList.add(`hidden`);
+        if (emptyState) emptyState.classList.remove(`hidden`);
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add(`hidden`);
+
+      if (appState.mode === `flashcard`) {
+        if (listView) listView.classList.add(`hidden`);
+        if (flashView) flashView.classList.remove(`hidden`);
+        renderFlashcardView(filtered);
+      } else {
+        if (flashView) flashView.classList.add(`hidden`);
+        if (listView) listView.classList.remove(`hidden`);
+        renderListView(filtered);
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            topic: appState.topic,
+            status: appState.status,
+            search: appState.search,
+            mode: appState.mode,
+            hideAnswers: appState.hideAnswers,
+            isShuffled: appState.isShuffled,
+            order: appState.order,
+            learnedIds: appState.learnedIds,
+            flashcardIndex: appState.flashcardIndex
+          });
+        } catch (err) {
+          // Ignore persistence errors in standalone preview
+        }
+      }
+    }
+
+    function handleFilterChange() {
+      const topicEl = document.getElementById(`topic-select`);
+      const statusEl = document.getElementById(`status-select`);
+      const searchEl = document.getElementById(`search-input`);
+
+      appState.topic = topicEl ? topicEl.value : `all`;
+      appState.status = statusEl ? statusEl.value : `all`;
+      appState.search = searchEl ? searchEl.value : ``;
+      appState.flashcardIndex = 0;
+      appState.flashcardRevealed = false;
+
+      render();
+      persistState();
+    }
+
+    function shuffleQuestions() {
+      const arr = appState.order.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      appState.order = arr;
+      appState.isShuffled = true;
+      appState.flashcardIndex = 0;
+      appState.flashcardRevealed = false;
+
+      render();
+      persistState();
+    }
+
+    function restoreOrder() {
+      appState.order = DEFAULT_ORDER.slice();
+      appState.isShuffled = false;
+      appState.flashcardIndex = 0;
+      appState.flashcardRevealed = false;
+
+      render();
+      persistState();
+    }
+
+    function toggleGlobalHideAnswers() {
+      appState.hideAnswers = !appState.hideAnswers;
+      appState.revealedIds = [];
+      render();
+      persistState();
+    }
+
+    function toggleCardAnswer(id) {
+      const idx = appState.revealedIds.indexOf(id);
+      if (idx === -1) {
+        appState.revealedIds.push(id);
+      } else {
+        appState.revealedIds.splice(idx, 1);
+      }
+      render();
+    }
+
+    function toggleLearned(id) {
+      const idx = appState.learnedIds.indexOf(id);
+      if (idx === -1) {
+        appState.learnedIds.push(id);
+      } else {
+        appState.learnedIds.splice(idx, 1);
+      }
+      render();
+      persistState();
+    }
+
+    function setMode(mode) {
+      appState.mode = mode === `flashcard` ? `flashcard` : `list`;
+      appState.flashcardRevealed = false;
+      render();
+      persistState();
+    }
+
+    function toggleFlashcardAnswer() {
+      appState.flashcardRevealed = !appState.flashcardRevealed;
+      render();
+    }
+
+    function nextFlashcard() {
+      const filtered = getFilteredQuestions();
+      if (filtered.length <= 1) return;
+      appState.flashcardIndex = (appState.flashcardIndex + 1) % filtered.length;
+      appState.flashcardRevealed = false;
+      render();
+      persistState();
+    }
+
+    function prevFlashcard() {
+      const filtered = getFilteredQuestions();
+      if (filtered.length <= 1) return;
+      appState.flashcardIndex = (appState.flashcardIndex - 1 + filtered.length) % filtered.length;
+      appState.flashcardRevealed = false;
+      render();
+      persistState();
+    }
+
+    function clearAllFilters() {
+      appState.topic = `all`;
+      appState.status = `all`;
+      appState.search = ``;
+      appState.flashcardIndex = 0;
+      appState.flashcardRevealed = false;
+      render();
+      persistState();
+    }
+
+    function resetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `Нажмите ещё раз для сброса`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.textContent = `Сбросить прогресс`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.textContent = `Сбросить прогресс`;
+
+      appState.learnedIds = [];
+      appState.revealedIds = [];
+      appState.flashcardRevealed = false;
+      render();
+      persistState();
+    }
+
+    document.addEventListener(`keydown`, function(e) {
+      if (appState.mode !== `flashcard`) return;
+      const activeTag = document.activeElement ? document.activeElement.tagName : ``;
+      if (activeTag === `INPUT` || activeTag === `SELECT` || activeTag === `TEXTAREA`) return;
+
+      if (e.code === `Space`) {
+        e.preventDefault();
+        toggleFlashcardAnswer();
+      } else if (e.code === `ArrowRight`) {
+        e.preventDefault();
+        nextFlashcard();
+      } else if (e.code === `ArrowLeft`) {
+        e.preventDefault();
+        prevFlashcard();
+      }
+    });
+
+    async function initApp() {
+      populateTopicSelect();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.topic === `string`) appState.topic = saved.topic;
+            if (typeof saved.status === `string`) appState.status = saved.status;
+            if (typeof saved.search === `string`) appState.search = saved.search;
+            if (saved.mode === `list` || saved.mode === `flashcard`) appState.mode = saved.mode;
+            if (typeof saved.hideAnswers === `boolean`) appState.hideAnswers = saved.hideAnswers;
+            if (typeof saved.isShuffled === `boolean`) appState.isShuffled = saved.isShuffled;
+            if (Array.isArray(saved.order) && saved.order.length === DEFAULT_ORDER.length) {
+              const validSet = new Set(DEFAULT_ORDER);
+              const allValid = saved.order.every(id => validSet.has(id));
+              if (allValid) appState.order = saved.order;
+            }
+            if (Array.isArray(saved.learnedIds)) {
+              const validSet = new Set(DEFAULT_ORDER);
+              appState.learnedIds = saved.learnedIds.filter(id => validSet.has(id));
+            }
+            if (typeof saved.flashcardIndex === `number`) {
+              appState.flashcardIndex = saved.flashcardIndex;
+            }
+          }
+        } catch (err) {
+          // Proceed with default state if load fails
+        }
+      }
+
+      render();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
