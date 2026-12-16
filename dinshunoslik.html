@@ -867,13 +867,14 @@
   <api-shim></api-shim>
   <script>
     const TOPICS = [
-      { id: `t1`, label: `Тема 1 · Предмет, категории и функции религиоведения (1-mavzu)` },
-      { id: `t2`, label: `Тема 2 · Национальные религии: индуизм, джайнизм, конфуцианство, синто, иудаизм (2-mavzu)` },
-      { id: `t3`, label: `Тема 3 · Буддизм (3-mavzu)` },
-      { id: `t4`, label: `Тема 4 · Христианство (4-mavzu)` },
-      { id: `t6`, label: `Тема 6 · Ислам: Коран, хадисы, шариат и течения (6-mavzu)` },
-      { id: `t7`, label: `Тема 7 · Фикх, суннитские мазхабы и основы суфизма (7-mavzu)` },
-      { id: `t8`, label: `Тема 8 · Свобода совести, суфизм в Средней Азии и современные течения (8-mavzu)` }
+      { id: `t1`, label: `1-mavzu` },
+      { id: `t2`, label: `2-mavzu` },
+      { id: `t3`, label: `3-mavzu` },
+      { id: `t4`, label: `4-mavzu` },
+      { id: `t5`, label: `5-mavzu`},
+      { id: `t6`, label: `6-mavzu` },
+      { id: `t7`, label: `7-mavzu` },
+      { id: `t8`, label: `8-mavzu` }
     ];
 
     const QUESTIONS = [
@@ -991,6 +992,40 @@
       { id: `t4-27`, topic: `t4`, num: 27, q: `Baptizm yo’nalishi qachon tashkil topgan?`, a: `Baptizm yo’nalishi XVII asr boshlarida vujudga kelgan.` },
       { id: `t4-28`, topic: `t4`, num: 28, q: `Baptizm so’zining ma’nosini toping?`, a: `Baptizm so’zining ma’nosi (yunoncha «suvga cho’ktirish») degan ma’noni anglatadi.` },
 
+      // Тема 5 (32)
+      { "id": "t5-1", "topic": "t5", "num": 1, "q": "Islom tarixida bu din kelmasidan avvalgi davr qanday nom bilan atalgan?", "a": "Islom tarixida bu din kelmasidan avvalgi davr johiliyat davri nomi bilan atalgan." },
+      { "id": "t5-2", "topic": "t5", "num": 2, "q": "«Johiliya» so‘zi adabiy arab tilida qanday ma’noni anglatadi?", "a": "«Johiliya» so‘zi adabiy arab tilida «bilmaslik», ya’ni «yagona xudo — Allohni tanimaslik» ma’nolarini beradi." },
+      { "id": "t5-3", "topic": "t5", "num": 3, "q": "Arablar milliy ongining uyg‘onishi nimalarda namoyon bo‘ldi?", "a": "Arablar milliy ongining uyg‘onganligi Haniflar harakatida namoyon bo‘ladi." },
+      { "id": "t5-4", "topic": "t5", "num": 4, "q": "Haniflar so‘zining ma’nosini toping?", "a": "Haniflar (chinakkam e‘tiqod qiluvchilar, haqiqat izlovchilar) degan ma’noni anglatadi." },
+      { "id": "t5-5", "topic": "t5", "num": 5, "q": "Islom dini qayerda vujudga kelgan?", "a": "Islom dini Arabiston yarim orolining janubiy-g‘arbiy tomonidagi viloyatlarda, xususan Hijoz vohasida joylashgan Makka va Madina shaharlarida yashaydigan arab qabilalari (qurayshlar) orasida vujudga kelgan." },
+      { "id": "t5-6", "topic": "t5", "num": 6, "q": "Islom dini qachon vujudga kelgan?", "a": "Islom dini VII asrning birinchi yarmida vujudga kelgan." },
+      { "id": "t5-7", "topic": "t5", "num": 7, "q": "Islom so‘zining ma’nosini toping?", "a": "«Islom» — ihlos, tinchlik, omonlik, sulh, turli ofatlardan salomat bo‘lish, itoat, bo‘ysunish kabi ma’nolarni anglatadi." },
+      { "id": "t5-8", "topic": "t5", "num": 8, "q": "Islom dini etiqod qiluvchilar soni bo‘yicha nechanchi o‘rinda turadi?", "a": "Islom dini etiqod qiluvchilar soni bo‘yicha ikkinchi o‘rinda turadi." },
+      { "id": "t5-9", "topic": "t5", "num": 9, "q": "Hozirda nechta mamlakatda islomga etiqod qiluvchilar mavjud?", "a": "Hozirda 125 mamlakatda islomga etiqod qiluvchilar mavjud." },
+      { "id": "t5-10", "topic": "t5", "num": 10, "q": "Payg‘ambar Muhammad Ibn Abdulloh qachon qayerda tug‘ilgan?", "a": "Muhammad payg‘ambar Saudiya Arabistonidagi Makka shahrida, Quraysh qabilasining Xoshimiylar xonadonida, milodiy 570-yilda tug‘ilgan." },
+      { "id": "t5-11", "topic": "t5", "num": 11, "q": "Payg‘ambar Muhammadning otalarining ismi kim bo‘lgan?", "a": "Payg‘ambar Muhammadning otasining ismi Abdulloh bo‘lgan." },
+      { "id": "t5-12", "topic": "t5", "num": 12, "q": "Payg‘ambar Muhammad Ibn Abdullohning bobolarining ismi kim bo‘lgan?", "a": "Payg‘ambar Muhammad Ibn Abdullohning bobosining ismi Abdulmutallib bo‘lgan." },
+      { "id": "t5-13", "topic": "t5", "num": 13, "q": "Payg‘ambar Muhammadning onalarining ismi kim bo‘lgan?", "a": "Payg‘ambar Muhammadning onasining ismi Omina bo‘lgan." },
+      { "id": "t5-14", "topic": "t5", "num": 14, "q": "Muhammad so‘zining ma’nosini toping?", "a": "Muhammad so‘zining ma’nosi «to‘xtovsiz maqtaluvchi» demakdir." },
+      { "id": "t5-15", "topic": "t5", "num": 15, "q": "Muhammad alayhissalom 25 yoshlarida kimga uylanadilar?", "a": "Muhammad alayhissalom 25 yoshlarida Xadicha onamizga uylanadilar." },
+      { "id": "t5-16", "topic": "t5", "num": 16, "q": "Xadicha onamizdan necha farzand dunyoga kelgan?", "a": "Xadicha onamizdan oltita farzand dunyoga kelgan." },
+      { "id": "t5-17", "topic": "t5", "num": 17, "q": "Muhammad alayhissalomning farzandlari ismini toping?", "a": "Muhammad alayhissalomning farzandlari: al-Qosim, Zaynab, Ruqiya, Ummi-Gulsum, Fotima va at-Tohir." },
+      { "id": "t5-18", "topic": "t5", "num": 18, "q": "Muhammad alayhissalom qachon o‘zini Allohning rasuli deb elon qilgan?", "a": "Muhammad alayhissalom 610-yilda, 40 yoshida payg‘ambarlik faoliyatini boshlagan va hammani yangi dinga e’tiqod qilishga da’vat qilgan." },
+      { "id": "t5-19", "topic": "t5", "num": 19, "q": "Payg‘ambarlik deganda nima tushuniladi?", "a": "Payg‘ambarlik Alloh taoloning ko‘rsatmalarini odamlarga omonat bilan yetkazishdir." },
+      { "id": "t5-20", "topic": "t5", "num": 20, "q": "Qur’oni karimda nechta payg‘ambarni ismi zikr qilingan?", "a": "Qur’oni karimda 25 payg‘ambar ismi zikr qilingan." },
+      { "id": "t5-21", "topic": "t5", "num": 21, "q": "Vahiyning lug‘aviy ma’nosini toping?", "a": "Vahiy lug‘aviy ma’noda «yashirin xabar yetkazish», «diliga solish» yoki «uyg‘otish» ma’nolarini anglatadi; Allohning payg‘ambariga yuborgan amridir." },
+      { "id": "t5-22", "topic": "t5", "num": 22, "q": "Dastlabki vahiy kelgan kecha qanday nomlanadi?", "a": "Dastlabki vahiy kelgan kecha Laylatul-qadr deb nomlanadi." },
+      { "id": "t5-23", "topic": "t5", "num": 23, "q": "«Laylatul qadr» kechasining mazmuni nimani ifodalaydi?", "a": "«Laylatul qadr» — «qudrat kechasi» yoki «taqdir kechasi» ma’nosini anglatadi. Shu kecha ilohiy qudrat tufayli Qur’on nozil bo‘la boshlagan va islomiylar taqdiri belgilangan." },
+      { "id": "t5-24", "topic": "t5", "num": 24, "q": "615 yilda bir guruh musulmonlar qayerga jo‘natiladi?", "a": "615-yilda bir guruh musulmonlar Xabashistonga, ya’ni hozirgi Efiopiyaga jo‘natiladi." },
+      { "id": "t5-25", "topic": "t5", "num": 25, "q": "Hijrat so‘zining ma’nosini toping?", "a": "Hijrat so‘zi arabcha «ko‘chish» yoki «bir joydan ikkinchi joyga ko‘chib o‘tish» ma’nosini anglatadi." },
+      { "id": "t5-26", "topic": "t5", "num": 26, "q": "Musulmonlarning hijriy yil hisobi qachidan boshlangan?", "a": "Musulmonlarning hijriy yil hisobi 622-yildan, ya’ni Muhammad alayhissalomning Madinaga hijrat qilgan vaqtidan boshlangan." },
+      { "id": "t5-27", "topic": "t5", "num": 27, "q": "Islom dinining rukunlari nechta?", "a": "Islom dinining rukunlari 5 ta: kalimai shahodat, namoz, zakot, ro‘za va haj." },
+      { "id": "t5-28", "topic": "t5", "num": 28, "q": "Tavhid nima ma’noni anglatadi?", "a": "Tavhid Alloh taoloni bir deb tan olish, Uning o‘ziga xos sifatlarini tan olish va Unga sherik qo‘ymaslikni anglatadi." },
+      { "id": "t5-29", "topic": "t5", "num": 29, "q": "Namoz nima ma’noni anglatadi?", "a": "Namoz — Alloh taologa ibodat qilishning xususiy shakli bo‘lib, har bir balog‘atga yetgan musulmon uchun farz hisoblanadi." },
+      { "id": "t5-30", "topic": "t5", "num": 30, "q": "Ro‘za nima ma’noni anglatadi?", "a": "Ro‘za — saharlikdan to iftorga qadar ovqat va ichimlikdan o‘zini tiyishni anglatadi." },
+      { "id": "t5-31", "topic": "t5", "num": 31, "q": "Zakot nima ma’noni anglatadi?", "a": "Zakot — molning pokligi va o‘sishini anglatadi; shariat tomonidan belgilangan maxsus mol-mulkni maxsus shaxsga Allohning roziligi uchun berishdir." },
+      { "id": "t5-32", "topic": "t5", "num": 32, "q": "Haj nima ma’noni anglatadi?", "a": "Haj — ma’lum vaqtda, ma’lum makonda ma’lum ibodatlarni niyat bilan ado etishdir." }
+      
       // Тема 6 (33)
       { id: `t6-1`, topic: `t6`, num: 1, q: `Qur’on so’zining ma’nosini ayting?`, a: `Qur’on so’zining ma’nosi qiroat qilmoq, o’qimoq degan ma’noni bildiradi.` },
       { id: `t6-2`, topic: `t6`, num: 2, q: `Qur’on nechta suradan iborat?`, a: `Qur’on 114 ta sura (tizim, qator)dan iborat.` },
